@@ -2,38 +2,32 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>莲境 · 3D 虚拟神庙 V4.0 在线测试版</title>
+<title>莲境 · 3D 虚拟神庙 V5.0</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#a9c8c3;font-family:system-ui,"Microsoft YaHei",sans-serif}
-#view{width:100%;height:100%;display:block}
-.panel{position:fixed;z-index:5;background:#18372fe8;color:#fff;border:1px solid #e7d2a3;border-radius:14px;padding:10px 14px;box-shadow:0 5px 20px #17251f44;backdrop-filter:blur(7px)}
-#brand{top:12px;left:12px}#help{top:12px;right:12px;font-size:12px;line-height:1.65;max-width:255px}
-#message{bottom:86px;left:50%;transform:translateX(-50%);white-space:nowrap;max-width:90vw;text-align:center;transition:opacity .25s}
-#brand{letter-spacing:.3px}
-button:active{transform:translateY(1px);filter:brightness(1.15)}
-#actions{backdrop-filter:blur(9px)}
+:root{--forest:#173b32;--gold:#d8bd82;--cream:#f7ecd5;--brown:#80603c}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#a9c8c3;font-family:system-ui,"Microsoft YaHei",sans-serif;overscroll-behavior:none}#view{width:100%;height:100%;display:block;touch-action:pan-y}
+.panel{position:fixed;z-index:5;background:rgba(22,55,46,.91);color:#fff;border:1px solid rgba(231,210,163,.9);border-radius:16px;padding:10px 14px;box-shadow:0 8px 24px #17251f35;backdrop-filter:blur(10px)}
+#brand{top:12px;left:12px;letter-spacing:.25px;padding:10px 15px}#brand b{font-size:17px}#brand div{font-size:11px;color:#f1dfbd}
+#onlinePanel{top:76px;left:12px;min-width:142px;font-size:12px;line-height:1.55;padding:8px 12px}
+#helpToggle{position:fixed;z-index:9;right:12px;top:12px;width:42px;height:42px;border-radius:50%;font-size:17px;padding:0;background:var(--forest)}
+#help{top:60px;right:12px;font-size:12px;line-height:1.65;max-width:245px;display:none}#help.open{display:block}
+#message{bottom:104px;left:50%;transform:translateX(-50%);white-space:nowrap;max-width:90vw;text-align:center;transition:opacity .25s;padding:9px 16px}
+button{border:1px solid #e8d4a8;background:#80603c;color:white;border-radius:22px;padding:10px 15px;font-size:13px;cursor:pointer;touch-action:manipulation;user-select:none;box-shadow:0 2px 8px #38291d22}button:active{transform:translateY(1px);filter:brightness(1.15)}button:hover{background:#a17a4d}
+#actions{position:fixed;z-index:8;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px;flex-wrap:wrap;justify-content:center;width:min(94%,690px);padding:10px 12px;backdrop-filter:blur(10px)}
+#touch{position:fixed;z-index:8;left:14px;bottom:112px;display:none;grid-template-columns:repeat(3,52px);gap:6px}#touch button{padding:7px 0;min-height:48px;font-size:18px;background:rgba(128,96,60,.94)}
+#musicPanel{position:fixed;right:14px;bottom:14px;z-index:9;display:flex;align-items:center;gap:8px;padding:7px 10px;background:rgba(27,57,49,.94);border:1px solid #c7a66b;border-radius:18px;color:#fff;font-size:12px}#musicPanel button{padding:8px 12px;font-size:12px}#musicPanel input{width:76px;accent-color:#d8b36d}
+@media(max-width:800px){#brand{top:9px;left:9px;padding:8px 11px;border-radius:13px}#brand b{font-size:14px}#brand div{font-size:9px}#onlinePanel{top:62px;left:9px;font-size:10px;min-width:118px;padding:6px 9px}#helpToggle{top:9px;right:9px;width:36px;height:36px}#help{top:52px;right:9px;max-width:205px;font-size:11px}#touch{display:grid;left:10px;bottom:calc(116px + env(safe-area-inset-bottom));grid-template-columns:repeat(3,48px);gap:5px}#touch button{min-height:46px;font-size:17px;padding:5px 0}#actions{left:auto;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));transform:none;width:min(58%,330px);max-height:148px;overflow-y:auto;gap:6px;padding:8px;justify-content:center;border-radius:16px}#actions button{font-size:11px;padding:8px 9px;white-space:nowrap}#message{bottom:calc(164px + env(safe-area-inset-bottom));font-size:11px;max-width:68vw;white-space:normal;line-height:1.4}#musicPanel{top:106px;right:9px;bottom:auto;padding:5px 7px;gap:5px;border-radius:14px}#musicPanel button{font-size:10px;padding:7px 9px}#musicPanel label,#musicPanel input{display:none}}
+@media(max-width:390px){#actions{width:56%;max-height:138px}#touch{grid-template-columns:repeat(3,43px)}#touch button{min-height:43px}#onlinePanel{max-width:125px}}
+@media(orientation:landscape) and (max-height:500px){#touch{bottom:72px}#actions{bottom:6px;width:auto;max-width:58%;padding:6px}#actions button{padding:6px 9px}#message{bottom:68px}#musicPanel{top:auto;bottom:7px;right:8px}}
 @media(prefers-reduced-motion:reduce){#message{transition:none}}
-#actions{bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:7px;flex-wrap:wrap;justify-content:center;width:min(96%,650px)}
-button{border:1px solid #e8d4a8;background:#80603c;color:white;border-radius:20px;padding:9px 13px;font-size:13px;cursor:pointer;touch-action:none;user-select:none}
-button:hover{background:#a17a4d}
-#touch{position:fixed;z-index:6;left:14px;bottom:105px;display:none;grid-template-columns:repeat(3,54px);gap:6px}
-#touch button{padding:8px 0;touch-action:none}
-@media(max-width:800px){#touch{display:grid}#help{max-width:175px;font-size:10px}#actions{width:68%;left:70%;bottom:8px}#actions button{font-size:11px;padding:8px 9px}#touch button{font-size:18px;padding:10px 0;min-height:48px}#message{bottom:78px;font-size:12px}}
-
-#musicPanel{position:fixed;right:18px;bottom:18px;z-index:20;display:flex;align-items:center;gap:9px;padding:8px 12px;background:rgba(27,57,49,.92);border:1px solid #c7a66b;border-radius:16px;color:#fff;font-size:13px}
-#musicPanel button{padding:8px 12px;border-radius:18px;background:#89643f;color:#fff;border:1px solid #e4c88f;cursor:pointer}
-#musicPanel input{width:86px;accent-color:#d8b36d}
-@media(max-width:700px){#musicPanel{right:8px;bottom:92px;transform:scale(.9);transform-origin:right bottom}}
-
-
-#onlinePanel{top:112px;left:12px;min-width:150px;font-size:12px;line-height:1.6}
 </style>
 <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"></script>
 </head>
 <body>
 <canvas id="view"></canvas>
-<div id="brand" class="panel"><b>🌸 莲境 LOTUS REALM</b><div style="font-size:11px;color:#f1dfbd">3D 虚拟神庙 V4.2 · 静谧共修世界</div></div>
-<div id="help" class="panel">电脑：WASD / 方向键移动，拖动鼠标转视角<br>手机：使用左下角方向键<br>走近佛像、香炉或莲灯，再选择互动</div>
+<div id="brand" class="panel"><b>🌸 莲境 LOTUS REALM</b><div>V5.2 · 精致人物与室内视角</div></div>
+<button id="helpToggle" aria-label="操作说明" title="操作说明">?</button>
+<div id="help" class="panel">电脑：WASD / 方向键移动，拖动鼠标转视角<br>手机：左下方向键移动，拖动画面转视角<br>走近佛像、香炉或莲灯，再选择互动</div>
 <div id="message" class="panel">欢迎来到莲境。愿你此行平安。</div>
 <div id="onlinePanel" class="panel"><b>🌐 莲境在线</b><div id="onlineStatus">正在连接服务器…</div><div id="onlineCount">在线人数：1</div></div>
 <div id="loaderror" class="panel" style="display:none;top:50%;left:50%;transform:translate(-50%,-50%);background:#6b2d25;white-space:normal;max-width: min(90vw,420px)">游戏加载失败。请确认电脑已联网，并使用文件夹里的“启动莲境.bat”打开；如果仍失败，请截图发给我。</div>
@@ -57,6 +51,7 @@ window.addEventListener('unhandledrejection',showLoadError);
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 const canvas=document.querySelector('#view'), msg=document.querySelector('#message');
+document.getElementById("helpToggle").addEventListener("click",()=>document.getElementById("help").classList.toggle("open"));
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -96,6 +91,7 @@ box(12,.22,2.0,stone,0,.98,-4.6); box(10,.18,1.4,stone,0,.82,-3.8);
 box(3.2,.3,1.2,wood,0,1.1,-9.4);box(2.4,.2,.8,gold,0,1.35,-9.4);
 // Clean, coherent temple gable roof. Two broad sloping planes meet at one ridge.
 const roofGroup=new THREE.Group();scene.add(roofGroup);
+roofGroup.userData.interiorRoof=true;
 function roofPlane(points,color){
  const positions=[];
  for(const tri of [[0,1,2],[0,2,3]]) for(const i of tri) positions.push(...points[i]);
@@ -115,7 +111,18 @@ function roofTri(a,b,c,color){
 roofTri([-roofX,eaveY,frontZ],[-roofX,eaveY,backZ],[-roofX,ridgeY,ridgeZ],0x70432f);
 roofTri([roofX,eaveY,frontZ],[roofX,ridgeY,ridgeZ],[roofX,eaveY,backZ],0x70432f);
 // restrained ridge cap, kept behind the front eave line
-box(16,.16,.22,mat(0x633b2c),0,ridgeY+.04,ridgeZ);
+const roofTrimParts=[];
+roofTrimParts.push(box(16,.20,.28,mat(0x633b2c),0,ridgeY+.04,ridgeZ));
+// Decorative eave fascia and subtle tile ribs make the roof read as a finished temple roof.
+roofTrimParts.push(box(16.15,.20,.34,mat(0x6f402f),0,eaveY-.02,frontZ-.04));
+roofTrimParts.push(box(16.15,.18,.32,mat(0x6f402f),0,eaveY-.02,backZ+.04));
+for(let x=-7.1;x<=7.1;x+=1.0){
+ const cap=cyl(.055,.055,.10,mat(0xb47a55),x,ridgeY+.13,ridgeZ,10);cap.rotation.z=Math.PI/2;roofTrimParts.push(cap);
+}
+for(let x=-7.4;x<=7.4;x+=1.05){
+ const rib1=box(.045,.035,5.5,mat(0xb27655),x,5.12,-5.95);rib1.rotation.x=-.23;roofTrimParts.push(rib1);
+ const rib2=box(.045,.035,5.5,mat(0x9a6248),x,5.12,-11.55);rib2.rotation.x=.23;roofTrimParts.push(rib2);
+}
 // Entrance sign removed so the Buddha shrine remains fully visible.
 // Photo-style Buddha shrine panel in a carved wooden frame.
 const shrineFrameMat=mat(0x8a542c), shrineGold=mat(0xd9b36b);
@@ -190,33 +197,69 @@ for(const x of [-.42,0,.42]){cyl(.13,.18,.12,gold,x,1.22,-8.85,12);sphere(.09,ma
 const smokeMat=new THREE.MeshBasicMaterial({color:0xe9e4d9,transparent:true,opacity:.22});
 for(let i=0;i<4;i++){const puff=new THREE.Mesh(new THREE.SphereGeometry(.11+i*.025,10,8),smokeMat);add(puff,(i%2)*.08-.04,1.85+i*.34,-3);puff.userData.baseY=1.85+i*.34;}
 
-// player
+// Player: redesigned from scratch in cute chibi style (large head, compact body, soft limbs).
 const player=new THREE.Group();scene.add(player);
-const body=new THREE.Mesh(new THREE.CapsuleGeometry(.34,.72,6,12),robe);body.scale.set(1.02,1,.82);body.position.y=.91;body.castShadow=true;player.add(body);
-const head=new THREE.Mesh(new THREE.SphereGeometry(.235,20,16),skin);head.position.y=1.67;head.castShadow=true;player.add(head);
-const hair=new THREE.Mesh(new THREE.SphereGeometry(.28,18,12,0,Math.PI*2,0,Math.PI*.62),darkWood);hair.position.y=1.73;player.add(hair);
-const bun=new THREE.Mesh(new THREE.SphereGeometry(.12,12,10),darkWood);bun.position.set(0,1.96,-.03);player.add(bun);
-const sash=new THREE.Mesh(new THREE.BoxGeometry(.65,.13,.12),mat(0xc88791));sash.position.set(0,1.12,.25);player.add(sash);
+const skinChibi=mat(0xf4c9aa), hairChibi=mat(0x493126), robeMain=mat(0xf1dfc2), robeShade=mat(0xd8bd94), robeTrim=mat(0xb98d5e), blushMat=new THREE.MeshBasicMaterial({color:0xe99a91});
+const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.285,.38,10,18),robeMain);
+torso.scale.set(1.05,1,.9);torso.position.set(0,.72,0);torso.castShadow=true;player.add(torso);
+const lowerRobe=new THREE.Mesh(new THREE.CylinderGeometry(.36,.42,.38,24),robeShade);
+lowerRobe.position.set(0,.40,0);lowerRobe.castShadow=true;player.add(lowerRobe);
+const robeFront=new THREE.Mesh(new THREE.ConeGeometry(.22,.52,4),robeMain);
+robeFront.position.set(0,.62,-.30);robeFront.rotation.y=Math.PI/4;robeFront.scale.set(.72,1,.16);player.add(robeFront);
+const hemBand=new THREE.Mesh(new THREE.TorusGeometry(.405,.025,8,32),robeTrim);
+hemBand.rotation.x=Math.PI/2;hemBand.position.y=.205;player.add(hemBand);
+const collarChibi=new THREE.Mesh(new THREE.TorusGeometry(.16,.035,8,24),mat(0xfff1d8));
+collarChibi.position.set(0,.94,-.10);collarChibi.rotation.x=Math.PI/2;player.add(collarChibi);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.43,32,24),skinChibi);
+head.scale.set(1,.98,.92);head.position.set(0,1.48,-.015);head.castShadow=true;player.add(head);
+const hairCap=new THREE.Mesh(new THREE.SphereGeometry(.445,28,20,0,Math.PI*2,0,Math.PI*.58),hairChibi);
+hairCap.position.set(0,1.57,.025);player.add(hairCap);
+const hairBack=new THREE.Mesh(new THREE.SphereGeometry(.34,24,18),hairChibi);
+hairBack.scale.set(1,.78,.48);hairBack.position.set(0,1.36,.29);player.add(hairBack);
+const bun=new THREE.Mesh(new THREE.SphereGeometry(.14,20,16),hairChibi);
+bun.position.set(0,1.91,.02);player.add(bun);
+const eyeMat=new THREE.MeshBasicMaterial({color:0x33251f});
+const shineMat=new THREE.MeshBasicMaterial({color:0xffffff});
+for(const side of [-1,1]){
+ const eye=new THREE.Mesh(new THREE.SphereGeometry(.043,16,12),eyeMat);
+ eye.scale.set(.82,1,.45);eye.position.set(side*.145,1.49,-.397);player.add(eye);
+ const shine=new THREE.Mesh(new THREE.SphereGeometry(.013,10,8),shineMat);
+ shine.position.set(side*.155,1.51,-.416);player.add(shine);
+ const brow=new THREE.Mesh(new THREE.CapsuleGeometry(.012,.075,4,8),hairChibi);
+ brow.position.set(side*.145,1.58,-.39);brow.rotation.z=side*.12;player.add(brow);
+ const cheek=new THREE.Mesh(new THREE.SphereGeometry(.052,14,10),blushMat);
+ cheek.scale.set(1,.55,.22);cheek.position.set(side*.235,1.405,-.365);player.add(cheek);
+}
+const nose=new THREE.Mesh(new THREE.SphereGeometry(.025,12,10),skinChibi);
+nose.scale.set(1,.7,.7);nose.position.set(0,1.435,-.426);player.add(nose);
+const mouth=new THREE.Mesh(new THREE.TorusGeometry(.035,.008,6,14,Math.PI),new THREE.MeshBasicMaterial({color:0x9b5d58}));
+mouth.position.set(0,1.365,-.411);mouth.rotation.z=Math.PI;player.add(mouth);
+const sash=new THREE.Mesh(new THREE.BoxGeometry(.58,.09,.10),robeTrim);
+sash.position.set(0,.68,.255);player.add(sash);
+sphere(.075,mat(0xc58d79),0,.68,.32);
 const arms=[], legs=[];
 for(const side of [-1,1]){
- const sleeve=new THREE.Mesh(new THREE.CapsuleGeometry(.17,.38,6,12),robe);sleeve.position.set(side*.245,1.22,.20);sleeve.rotation.z=side*-.62; sleeve.rotation.x=-.28;player.add(sleeve);arms.push(sleeve);
- const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.12,.36,4,8),darkWood);leg.position.set(side*.17,.22,0);player.add(leg);legs.push(leg);
+ const sleevePivot=new THREE.Group();sleevePivot.position.set(side*.255,.88,-.015);player.add(sleevePivot);
+ const sleeve=new THREE.Mesh(new THREE.CapsuleGeometry(.145,.27,10,14),robeMain);
+ sleeve.scale.set(1.05,1.12,1);sleeve.position.set(side*.12,-.12,-.015);
+ sleeve.rotation.z=side*-.62;sleeve.rotation.x=-.12;sleeve.castShadow=true;sleevePivot.add(sleeve);arms.push(sleevePivot);
+ const cuff=new THREE.Mesh(new THREE.TorusGeometry(.115,.022,8,18),robeTrim);
+ cuff.position.set(side*.20,-.245,-.055);cuff.rotation.x=Math.PI/2;sleevePivot.add(cuff);
+ const hand=new THREE.Mesh(new THREE.SphereGeometry(.105,18,14),skinChibi);
+ hand.scale.set(1,.92,.9);hand.position.set(side*.205,-.29,-.095);sleevePivot.add(hand);
+ const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.115,.25,8,12),hairChibi);
+ leg.position.set(side*.14,.18,.015);player.add(leg);legs.push(leg);
+ const shoe=new THREE.Mesh(new THREE.SphereGeometry(.125,16,12),mat(0x59402f));
+ shoe.scale.set(1,.58,1.28);shoe.position.set(side*.14,.06,-.035);player.add(shoe);
 }
 const prayerHands=new THREE.Group();player.add(prayerHands);
-const handMat=mat(0xf0c5a4);
-const joinedPalm=new THREE.Mesh(new THREE.CapsuleGeometry(.105,.30,5,10),handMat);
-joinedPalm.scale.set(1.05,1.0,.58);prayerHands.add(joinedPalm);
-// Soft joined fingers: one gently rounded fan rather than thin stick-like fingers.
+const joinedPalm=new THREE.Mesh(new THREE.SphereGeometry(.115,18,14),skinChibi);
+joinedPalm.scale.set(.82,1.42,.62);prayerHands.add(joinedPalm);
 for(let i=0;i<4;i++){
- const finger=new THREE.Mesh(new THREE.CapsuleGeometry(.031,.16,4,8),handMat);
- finger.position.set((i-1.5)*.043,.205,.005);
- finger.rotation.z=(i-1.5)*-.055;
- prayerHands.add(finger);
+ const finger=new THREE.Mesh(new THREE.SphereGeometry(.035,12,10),skinChibi);
+ finger.position.set((i-1.5)*.038,.14,.012);prayerHands.add(finger);
 }
-const thumbL=new THREE.Mesh(new THREE.SphereGeometry(.045,12,10),handMat);
-const thumbR=thumbL.clone();thumbL.position.set(-.105,-.015,.02);thumbR.position.set(.105,-.015,.02);
-prayerHands.add(thumbL,thumbR);
-prayerHands.position.set(0,1.22,.43);prayerHands.rotation.x=-.12;prayerHands.visible=false;
+prayerHands.position.set(0,.99,-.37);prayerHands.visible=false;
 let isPraying=false;
 
 player.position.set(0,0,5);
@@ -238,16 +281,27 @@ function makeNameSprite(name){
 }
 function createRemotePlayer(data){
  const g=new THREE.Group();
- const cloth=new THREE.Mesh(new THREE.CapsuleGeometry(.31,.78,5,10),new THREE.MeshStandardMaterial({color:data.color||0x9bb8a6,roughness:.9}));
- cloth.position.y=.91;g.add(cloth);
- const face=new THREE.Mesh(new THREE.SphereGeometry(.25,16,12),new THREE.MeshStandardMaterial({color:0xf0c9aa}));
- face.position.y=1.65;g.add(face);
- const hairMesh=new THREE.Mesh(new THREE.SphereGeometry(.28,16,12),new THREE.MeshStandardMaterial({color:0x443126}));
- hairMesh.position.y=1.73;g.add(hairMesh);
+ const clothMat=new THREE.MeshStandardMaterial({color:data.color||0xb8a18a,roughness:.9});
+ const skinMat=new THREE.MeshStandardMaterial({color:0xf4c9aa,roughness:.9});
+ const hairMat=new THREE.MeshStandardMaterial({color:0x493126,roughness:.95});
+ const trimMat=new THREE.MeshStandardMaterial({color:0xd8bd94,roughness:.9});
+ const torso=new THREE.Mesh(new THREE.CapsuleGeometry(.285,.38,9,16),clothMat);torso.position.y=.72;g.add(torso);
+ const skirt=new THREE.Mesh(new THREE.CylinderGeometry(.39,.48,.48,20),trimMat);skirt.position.y=.43;g.add(skirt);
+ const face=new THREE.Mesh(new THREE.SphereGeometry(.43,24,18),skinMat);face.position.set(0,1.48,-.015);g.add(face);
+ const hair=new THREE.Mesh(new THREE.SphereGeometry(.445,22,16,0,Math.PI*2,0,Math.PI*.58),hairMat);hair.position.set(0,1.57,.025);g.add(hair);
+ const backHair=new THREE.Mesh(new THREE.SphereGeometry(.34,18,14),hairMat);backHair.scale.set(1,.78,.48);backHair.position.set(0,1.36,.29);g.add(backHair);
+ const bun=new THREE.Mesh(new THREE.SphereGeometry(.14,16,12),hairMat);bun.position.set(0,1.91,.02);g.add(bun);
+ const eyeMat=new THREE.MeshBasicMaterial({color:0x33251f});
+ for(const side of [-1,1]){
+  const eye=new THREE.Mesh(new THREE.SphereGeometry(.043,12,10),eyeMat);eye.position.set(side*.145,1.49,-.397);g.add(eye);
+  const sleeve=new THREE.Mesh(new THREE.CapsuleGeometry(.145,.27,8,12),clothMat);sleeve.position.set(side*.32,.77,-.06);sleeve.rotation.z=side*-.62;g.add(sleeve);
+  const hand=new THREE.Mesh(new THREE.SphereGeometry(.105,14,10),skinMat);hand.position.set(side*.40,.48,-.16);g.add(hand);
+  const leg=new THREE.Mesh(new THREE.CapsuleGeometry(.115,.25,7,10),hairMat);leg.position.set(side*.14,.18,.015);g.add(leg);
+  const shoe=new THREE.Mesh(new THREE.SphereGeometry(.125,12,10),hairMat);shoe.scale.set(1,.58,1.28);shoe.position.set(side*.14,.06,-.035);g.add(shoe);
+ }
  const label=makeNameSprite(data.name||'访客');g.add(label);
  scene.add(g);remotePlayers.set(data.id,{group:g,target:new THREE.Vector3(data.x||0,data.y||0,data.z||0),targetYaw:data.yaw||0,name:data.name});
- g.position.set(data.x||0,data.y||0,data.z||0);g.rotation.y=data.yaw||0;
- return g;
+ g.position.set(data.x||0,data.y||0,data.z||0);g.rotation.y=data.yaw||0;return g;
 }
 function removeRemotePlayer(id){const p=remotePlayers.get(id);if(p){scene.remove(p.group);p.group.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose();}});remotePlayers.delete(id);}}
 function connectMultiplayer(){
@@ -390,12 +444,12 @@ window.interact=(type)=>{
      player.position.set(THREE.MathUtils.clamp(player.position.x,-.55,.55),1.0,-6.45);
      player.rotation.y=Math.PI;
    }
-   body.scale.y=isKneeling?.78:1;
-   body.position.y=isKneeling?.70:.91;
-   body.rotation.x=isKneeling?-.28:0;
-   head.position.y=isKneeling?1.30:1.65;
-   hair.position.y=isKneeling?1.36:1.73;
-   bun.position.y=isKneeling?1.56:1.96;
+   torso.scale.y=isKneeling?.82:1;
+   torso.position.y=isKneeling?.58:.72;
+   torso.rotation.x=isKneeling?-.28:0;
+   head.position.y=isKneeling?1.30:1.48;
+   hairCap.position.y=isKneeling?1.40:1.57;
+   bun.position.y=isKneeling?1.67:1.91;
    arms[0].rotation.z=isKneeling?-.65:.18; arms[1].rotation.z=isKneeling?.65:-.18;
    arms[0].rotation.x=isKneeling?-.72:0; arms[1].rotation.x=isKneeling?-.72:0;
    legs[0].position.set(-.17,isKneeling?.20:.22,isKneeling?.18:0);
@@ -439,7 +493,7 @@ function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta
  const trunks=[[-17,-5],[17,-5],[-17,10],[17,11],[-7,13],[8,14]];
  for(const [tx,tz] of trunks){if(Math.hypot(next.x-tx,next.z-tz)<.85)blocked=true;}
  if(!blocked){next.y=insideHall?1.0:0.0;player.position.copy(next);}
- player.rotation.y=Math.atan2(dir.x,dir.z);
+ player.rotation.y=Math.atan2(-dir.x,-dir.z);
 }
  const t=clock.elapsedTime;
  if(socket?.connected && t-lastNetworkSend>.10){
@@ -460,20 +514,27 @@ function animate(){requestAnimationFrame(animate);let dt=Math.min(clock.getDelta
  pond.position.y=.08+Math.sin(t*.7)*.018;
  const moving=!!(f||s);
  if(moving && !isKneeling){
-   body.position.y=.91+Math.abs(Math.sin(t*10))*.07;
-   arms[0].rotation.x=Math.sin(t*10)*.45; arms[1].rotation.x=-Math.sin(t*10)*.45;
-   legs[0].rotation.x=-Math.sin(t*10)*.55; legs[1].rotation.x=Math.sin(t*10)*.55;
+   torso.position.y=.72+Math.abs(Math.sin(t*8))*.008;
+   arms[0].rotation.x=Math.sin(t*8)*.12; arms[1].rotation.x=-Math.sin(t*8)*.12;
+   legs[0].rotation.x=-Math.sin(t*8)*.24; legs[1].rotation.x=Math.sin(t*8)*.24;
  }else if(!isKneeling){
-   body.position.y=.91+Math.sin(t*2)*.012;
+   torso.position.y=.72+Math.sin(t*2)*.008;
    arms[0].rotation.x=0;arms[1].rotation.x=0;legs[0].rotation.x=0;legs[1].rotation.x=0;
  }
  const inTemple=player.position.z<-6.1 && Math.abs(player.position.x)<6.8;
  // Keep the roof in the exterior view; hide the ceiling only while inside so it cannot cover the camera.
  roofGroup.visible=!inTemple;
- const target=new THREE.Vector3(player.position.x,1.15,player.position.z);
- const offset=inTemple?new THREE.Vector3(Math.sin(yaw)*9.2,4.2,Math.cos(yaw)*9.2):new THREE.Vector3(Math.sin(yaw)*10,6.8,Math.cos(yaw)*10);
- camera.position.lerp(target.clone().add(offset),.09);
- camera.lookAt(inTemple?0:target.x,inTemple?2.1:1.2,inTemple?-9.2:target.z-2);
+ roofTrimParts.forEach(part=>part.visible=!inTemple);
+ const target=new THREE.Vector3(player.position.x,1.18,player.position.z);
+ const portrait=innerWidth<700 && innerHeight>innerWidth;
+ const distance=portrait?7.2:(innerWidth<800?8.2:10);
+ const height=portrait?5.6:(innerWidth<800?6.0:6.8);
+ const offset=inTemple?new THREE.Vector3(Math.sin(yaw)*distance*.82,height*.78,Math.cos(yaw)*distance*.82):new THREE.Vector3(Math.sin(yaw)*distance,height,Math.cos(yaw)*distance);
+ camera.position.lerp(target.clone().add(offset),portrait?.16:.12);
+ camera.lookAt(inTemple?0:target.x,inTemple?2.05:1.25,inTemple?-9.2:target.z-2);
+ // Cut away the roof only while the visitor is inside the prayer hall.
+ // This keeps the exterior roof intact when viewing the temple from outside.
+ roofGroup.visible=!inTemple;
  for(const [i,sm] of incenseSmoke.entries()){
    if(sm.material.opacity>0){sm.position.y+=dt*.18;if(sm.position.y>3.3){sm.position.y=1.8;sm.material.opacity=Math.max(.08,sm.material.opacity-.025);}}
  }
